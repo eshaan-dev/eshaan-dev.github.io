@@ -1,0 +1,298 @@
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("fonts/geist-mono.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #000;
+  --text: #f2f2f2;
+  --body: #c4c4c4;                     /* text inside an open box */
+  --grey: #8e8e8e;
+  --line: rgb(255 255 255 / .15);      /* box borders */
+  --line-over: rgb(255 255 255 / .34); /* box border under the mouse */
+  --box: rgb(0 0 0 / .6);              /* box fill under the mouse */
+  --shadow: rgb(0 0 0 / .55);
+  --veil: rgb(0 0 0 / .82);           /* behind the open poster */
+  --lamp: 480px;
+  --spring: linear(0, .32 12%, .86 28%, 1.07 40%, 1.09 46%, 1.02 62%, .995 76%, 1);
+}
+
+/* light mode turns everything around: the glow becomes a soft shade that darkens the text it passes */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #fff;
+  --text: #111;
+  --body: #3d3d3d;
+  --grey: #6c6c6c;
+  --line: rgb(0 0 0 / .15);
+  --line-over: rgb(0 0 0 / .42);
+  --box: rgb(255 255 255 / .7);
+  --shadow: rgb(0 0 0 / .1);
+  --veil: rgb(255 255 255 / .86);
+}
+
+* { box-sizing: border-box; min-width: 0; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 15px/1.65 "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: clamp(24px, 5vh, 48px) 28px 72px;
+}
+
+p { margin: 0; text-wrap: pretty; }
+
+/* tabs and the light/dark button */
+.bar { display: flex; justify-content: space-between; align-items: center; margin: 0 -12px clamp(40px, 8vh, 76px); }
+.tabs { display: flex; gap: 2px; }
+.tabs a { color: var(--grey); text-decoration: none; }
+.tabs a[aria-current] { color: var(--text); }
+#theme { border: 0; background: none; font: inherit; cursor: pointer; }
+#theme svg { width: 18px; height: 18px; }
+#theme .moon, [data-theme="light"] #theme .sun { display: none; }
+[data-theme="light"] #theme .moon { display: block; }
+
+/* header and clock */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px 32px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -.025em;
+}
+
+#clock {
+  display: grid;
+  font: 400 13px/1.5 "Geist Mono", ui-monospace, monospace;
+  color: var(--grey);
+  text-align: right;
+}
+#clock time { color: var(--text); }
+
+/* text blocks */
+section, footer { margin-top: 64px; }
+.bio, .first { margin-top: 44px; }
+.bio p + p { margin-top: 16px; }
+
+h2 {
+  margin: 0 0 14px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--grey);
+}
+
+/* rows that open */
+.item {
+  position: relative;
+  transition: transform .45s var(--spring);
+  interpolate-size: allow-keywords;
+}
+
+.item + .item { margin-top: 10px; }
+
+/* the box: an outline at rest; under the mouse it fills in, and the light spills out around it */
+.item::before, .pop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  transition: border-color .2s, background-color .2s, box-shadow .2s;
+}
+.pop::before { border-color: transparent; }
+
+summary {
+  display: flex;
+  align-items: baseline;
+  gap: 0 10px;
+  padding: 13px 18px;
+  list-style: none;
+  cursor: pointer;
+  border-radius: 12px;
+}
+summary::-webkit-details-marker { display: none; }
+summary b { font-weight: 500; }
+summary span { color: var(--grey); }
+summary i {
+  margin-left: auto;
+  flex: none;
+  font-style: normal;
+  color: var(--grey);
+}
+/* plus that turns into a minus */
+summary::after {
+  content: "";
+  align-self: center;
+  flex: none;
+  width: 11px;
+  height: 11px;
+  margin-left: 6px;
+  background:
+    linear-gradient(var(--grey), var(--grey)) center / 100% 1px no-repeat,
+    linear-gradient(var(--grey), var(--grey)) center / 1px 100% no-repeat;
+  transition: background-size .25s;
+}
+[open] > summary::after { background-size: 100% 1px, 1px 0; }
+
+.item > div { padding: 0 44px 18px 18px; color: var(--body); }
+.item > div p + p { margin-top: 10px; }
+.item > div a { color: var(--text); text-underline-offset: 4px; text-decoration-color: var(--grey); }
+.item > div a:hover { text-decoration-color: currentColor; }
+
+.item::details-content {
+  height: 0;
+  overflow: clip;
+  transition: height .3s cubic-bezier(.2, .7, .2, 1), content-visibility .3s allow-discrete;
+}
+.item[open]::details-content { height: auto; }
+
+/* poster thumbnail, in color when you point at it */
+.poster { display: block; padding: 0; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: zoom-in; }
+.poster img { display: block; width: 280px; max-width: 100%; height: auto; margin: 4px 0 8px; border: 1px solid var(--line); border-radius: 6px; filter: grayscale(1); transition: filter .3s; }
+.poster:hover img, .poster:focus-visible img { filter: none; }
+.poster span { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--grey); }
+.poster:hover span { text-decoration-color: currentColor; }
+
+/* the poster on top of the page: fits the screen, click to zoom in, drag to move around */
+html { scrollbar-gutter: stable; }
+html:has(#lightbox[open]) { overflow: hidden; }
+#lightbox { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: none; overflow: auto; overscroll-behavior: contain; }
+#lightbox[open] { display: flex; animation: fade .25s; }
+#lightbox::backdrop { background: var(--veil); backdrop-filter: blur(10px); animation: fade .25s; }
+.zoom { flex: none; margin: auto; padding: 0; border: 0; background: none; cursor: zoom-in; }
+#lightbox[open] .zoom { animation: lift .45s var(--spring); }
+.zoom img { display: block; width: min(94vw, calc((100dvh - 48px) * 4 / 3)); height: auto; border-radius: 8px; background: url("poster.webp") center / 100% 100%; }
+.zoomed .zoom { cursor: grab; }
+.zoomed .zoom:active { cursor: grabbing; }
+.zoomed .zoom img { width: 2400px; border-radius: 0; }
+#lightbox .close { position: fixed; top: 14px; right: 14px; z-index: 1; border: 0; background: none; font: inherit; cursor: pointer; }
+#lightbox .close::before { border-color: var(--line-over); background: var(--bg); }
+#lightbox .close svg { width: 16px; height: 16px; }
+@keyframes fade { from { opacity: 0; } }
+@keyframes lift { from { transform: scale(.94); } }
+
+/* a post that isn't out yet */
+.soon { display: flex; justify-content: space-between; gap: 16px; padding: 13px 18px; border: 1px solid var(--line); border-radius: 12px; }
+.soon b { font-weight: 500; }
+.soon i { font-style: normal; color: var(--grey); }
+
+/* email address, shown when you click the envelope */
+#address { min-height: 25px; margin-top: 10px; text-align: center; }
+#address a { color: var(--text); text-underline-offset: 4px; text-decoration-color: var(--grey); }
+#address span { color: var(--grey); }
+
+/* hobbies */
+dl { display: grid; grid-template-columns: 110px 1fr; gap: 18px 10px; margin: 0; }
+dt { font-weight: 500; }
+dd { margin: 0; color: var(--body); }
+
+/* small things you can click: tabs, theme button, contact logos */
+.pop {
+  position: relative;
+  display: block;
+  padding: 10px 12px;
+  color: var(--text);
+  transition: transform .45s var(--spring), color .2s;
+}
+.pop svg { display: block; width: 20px; height: 20px; fill: currentColor; }
+.links { display: flex; justify-content: center; gap: 8px; }
+.links .pop { padding: 12px; }
+
+/* pop */
+@media (hover: hover) {
+  .item:hover, .pop:hover { z-index: 1; }
+  .item:hover { transform: translateY(-2px) scale(1.025); }
+  .item[open]:hover { transform: none; } /* stays still while you read */
+  .pop:hover { transform: translateY(-2px) scale(1.1); color: var(--text); }
+  .item:hover::before, .pop:hover::before {
+    border-color: var(--line-over);
+    background: var(--box);
+    box-shadow: 0 10px 28px var(--shadow);
+  }
+}
+.item:active, .pop:active { transform: scale(.99); transition-duration: .12s; }
+
+:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; border-radius: 12px; }
+.item > div a:focus-visible { border-radius: 3px; }
+
+/* the light */
+.lamp {
+  position: fixed;
+  top: calc(var(--lamp) / -2);
+  left: calc(var(--lamp) / -2);
+  width: var(--lamp);
+  height: var(--lamp);
+  pointer-events: none;
+  transform: translate3d(var(--x, -999px), var(--y, -999px), 0);
+}
+.glow { z-index: 0; }
+.glow canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: .7;
+  transition: opacity .3s, transform .45s cubic-bezier(.2, .7, .2, 1);
+}
+.over .glow canvas { opacity: 1; transform: scale(.88); }
+.shine {
+  z-index: 2;
+  mix-blend-mode: color-dodge;
+  background: radial-gradient(closest-side, #343434, #2a2a2a 18%, #171717 42%, #070707 68%, #000 90%);
+}
+[data-theme="light"] .glow canvas { filter: invert(1) opacity(.45); }
+[data-theme="light"] .shine {
+  mix-blend-mode: color-burn;
+  background: radial-gradient(closest-side, #c4c4c4, #cecece 18%, #e4e4e4 42%, #f7f7f7 68%, #fff 90%);
+}
+
+/* switching modes: the new one opens out from the button */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: reveal .6s cubic-bezier(.3, .7, .2, 1); }
+@keyframes reveal {
+  from { clip-path: circle(0 at var(--from)); }
+  to { clip-path: circle(150vmax at var(--from)); }
+}
+
+@media (max-width: 560px) {
+  :root { --lamp: 400px; }
+  main { padding-inline: 24px; }
+  #clock { text-align: left; }
+  summary { display: grid; grid-template-columns: 1fr auto auto; gap: 0 8px; }
+  summary span { grid-row: 2; grid-column: 1 / -1; }
+  .item > div { padding-right: 18px; }
+  dl { grid-template-columns: 1fr; gap: 2px; }
+  dd + dt { margin-top: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after, ::details-content { transition: none !important; animation: none !important; }
+  .item:hover, .pop:hover { transform: none; }
+}

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Eshaan Singh</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Eshaan Singh is a data science and math student at UT Austin who builds things that start with everyday problems.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Eshaan Singh">
+<meta property="og:description" content="Data science and math student at UT Austin. Builds things that start with everyday problems.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>try { if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light"; } catch {}</script>
+<noscript><style>.page[hidden] { display: block; } .bar { display: none; }</style></noscript>
+</head>
+<body>
+
+<!-- the light: one layer behind the text, one that brightens the text it passes over -->
+<div class="lamp glow" aria-hidden="true"><canvas id="glow" width="480" height="480"></canvas></div>
+
+<main>
+  <div class="bar">
+    <nav class="tabs" aria-label="Pages">
+      <a class="pop" href="#home" aria-current="page">Home</a>
+      <a class="pop" href="#blog">Blog</a>
+      <a class="pop" href="#hobbies">Hobbies</a>
+    </nav>
+    <button class="pop" id="theme" type="button" aria-label="Switch to light mode"><svg class="sun" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6m0 1a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8m10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0m-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0m9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707M4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708"/></svg><svg class="moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278M4.858 1.311A7.27 7.27 0 0 0 1.025 7.71c0 4.02 3.279 7.276 7.319 7.276a7.32 7.32 0 0 0 5.205-2.162q-.506.063-1.029.063c-4.61 0-8.343-3.714-8.343-8.29 0-1.167.242-2.278.681-3.286"/></svg></button>
+  </div>
+
+  <header>
+    <h1>Eshaan Singh</h1>
+    <p id="clock"><time id="time">&nbsp;</time><span>Austin, Texas</span></p>
+  </header>
+
+  <div class="page" id="page-home">
+  <section class="bio">
+    <p>I'm a data science and math student at UT Austin. Most of what I build starts with something that annoys me in my own day, and I like it best when the fix ends up helping somebody else too.</p>
+    <p>Right now my interests are psychology, agents, ML/DS and RL, plus cognition and intelligence in general.</p>
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+
+    <details class="item">
+      <summary><b>Lulius Innovation</b> <span>Incoming AI engineer co-op</span> <i>Spring 2027</i></summary>
+      <div>
+        <p>I start in the spring. They're a veteran-owned company in Reno that makes software for aviation units and defense programs.</p>
+        <p><a href="https://luli.us/">luli.us</a></p>
+      </div>
+    </details>
+
+    <details class="item">
+      <summary><b>Coleridge Initiative</b> <span>Software and ML intern</span> <i>Summer 2025</i></summary>
+      <div>
+        <p>I built a chatbot that answers questions about 300+ contracts. LLMs make things up, so the hard part was being able to check it. Every answer points to the page and paragraph it came from, and I tested it on questions that had no answer to see if it would admit that.</p>
+        <p>I used LangChain to split the contracts into overlapping chunks and search them a few different ways for each question. The chunks are stored in ChromaDB and the model runs on AWS Bedrock.</p>
+        <p>I also made a tool that finds personal information in documents before they get shared. I fine-tuned BERT on about 250 samples and compared it with Piiranha, a model that's already trained for this. I had it flag more than it needed to, since missing something was worse.</p>
+      </div>
+    </details>
+
+    <details class="item">
+      <summary><b>Capsico Health</b> <span>Software engineering intern</span> <i>2023 – 24</i></summary>
+      <div>
+        <p>I moved 25M+ rows from BigQuery to PostgreSQL. If a transfer got cut off partway it could leave the records in a mess, so I needed a way to check what had made it over and go back to the last good spot without creating duplicates.</p>
+        <p>Running it in batches also took it from about 65 minutes to 15.</p>
+      </div>
+    </details>
+
+    <details class="item">
+      <summary><b>University of North Texas</b> <span>Research fellow</span> <i>2022 – 23</i></summary>
+      <div>
+        <p>I worked in a graph theory lab on how diseases and social interactions spread. Most networks connect people in pairs. We used higher-order networks, where one connection can hold a whole group, which makes more sense for something like a party where everyone's around each other. Landing on that idea was the hard part.</p>
+        <p><button class="poster" type="button" aria-haspopup="dialog"><img src="poster.webp" width="280" height="210" loading="lazy" alt=""><span>See the poster</span></button></p>
+        <p>My other project was about emoji inclusion across different languages. We went through tweets to find emotions and reactions that don't have an emoji yet, then used those to come up with new ones. I built the part that cleaned up the tweets with spaCy.</p>
+      </div>
+    </details>
+  </section>
+
+  <section>
+    <h2>Projects</h2>
+
+    <details class="item">
+      <summary><b>GitGPT</b> <span>Version control for AI chats</span> <i>2026</i></summary>
+      <div>
+        <p>Most AI chats run in one straight line. GitGPT saves a chat as a tree, so you can go back to any message and branch off from there.</p>
+        <p>The part I'm proudest of is merge. You can take two chats about completely different things, say Halloween costumes and robotics, and work with the model to pull the best of both into one. It all runs on a local model through Ollama.</p>
+        <p><a href="https://github.com/eshaan-dev/gitGPT">See the code</a></p>
+      </div>
+    </details>
+
+    <details class="item">
+      <summary><b>Pathways</b> <span>Finds patients with similar histories</span> <i>2026</i></summary>
+      <div>
+        <p>A dashboard for doctors that groups patients with similar profiles, so they can see which treatments worked for people like that and which didn't. The idea goes past one patient, too. If a lot of people from the same area come in with water poisoning, a doctor could spot it and warn the water company.</p>
+        <p>My team built it at SMU DataFest 2026 and won 2nd overall and Best Use of Statistical Insight.</p>
+      </div>
+    </details>
+
+    <details class="item">
+      <summary><b>Math intuition coach</b> <span>A skill for Claude</span> <i>2026</i></summary>
+      <div>
+        <p>It asks you questions and gives one small hint at a time, so you still have to get to the answer yourself.</p>
+        <p>I've been using it for my math classes. I remember a lot more from the ones I used it for and it sticks around longer. My intuition is better too, since I can connect ideas from one class to another.</p>
+        <p><a href="https://github.com/eshaan-dev/math-intuition-coach">See the code</a></p>
+      </div>
+    </details>
+  </section>
+  </div>
+
+  <div class="page" id="page-blog" hidden>
+  <section class="first">
+    <p class="soon"><b>Catching a chatbot when it makes things up</b> <i>Draft</i></p>
+  </section>
+  </div>
+
+  <div class="page" id="page-hobbies" hidden>
+  <section class="first">
+    <dl>
+      <dt>Guitar</dt>
+      <dd>I'm learning music theory so I can create my own riffs.</dd>
+      <dt>Origami</dt>
+      <dd>Learning how to make better origami paper and how to wet fold, so I can do more complex designs.</dd>
+      <dt>Running</dt>
+      <dd>I want to get a sub 25 minute 5K.</dd>
+      <dt>Gym</dt>
+      <dd>Training for a 225 bench.</dd>
+      <dt>Psychology</dt>
+      <dd>I read books and spiritual teachings from different religions. Mostly I'm curious about the default mode network, the layers of the ego and what shapes our identity. I also study evidence-based treatments for mental health, and I want to research what leads to having purpose in life and what makes a life fulfilling.</dd>
+      <dt>IoT</dt>
+      <dd>I host my own VPN server and ad blocker. I've made little things like a lock that opens with a password and light patterns for LED strips, and I'm planning a smart home server and some robotics on my Raspberry Pi.</dd>
+    </dl>
+  </section>
+  </div>
+
+  <footer>
+    <nav class="links" aria-label="Contact">
+      <a class="pop" id="email" href="mailto:eshaansingh.devel@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414zM0 4.697v7.104l5.803-3.558zM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586zm3.436-.586L16 11.801V4.697z"/></svg></a>
+      <a class="pop" href="https://github.com/eshaan-dev" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg></a>
+      <a class="pop" href="https://linkedin.com/in/eshaan-singh" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg></a>
+    </nav>
+    <p id="address" role="status"></p>
+  </footer>
+</main>
+
+<div class="lamp shine" aria-hidden="true"></div>
+<!-- the poster, opened on top of the page -->
+<dialog id="lightbox" aria-label="Research poster">
+  <button class="zoom" type="button" aria-label="Zoom in"><img src="poster-full.webp" width="4320" height="3240" loading="lazy" draggable="false" alt="Research poster: Modeling Social Interactions Using Higher-order Networks"></button>
+  <button class="pop close" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"/></svg></button>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
